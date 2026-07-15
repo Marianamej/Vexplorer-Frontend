@@ -1,0 +1,142 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+@layer base {
+  :root {
+    --background: 0 0% 100%; /* Blanco */
+    --foreground: 218 30% 20%; /* Azul-Gris Oscuro para texto */
+
+    --card: 0 0% 100%;
+    --card-foreground: 218 30% 20%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 218 30% 20%;
+
+    --primary: 218 100% 28%; /* Azul */
+    --primary-foreground: 0 0% 98%; /* Blanco Hueso/Gris Muy Claro */
+
+    --secondary: 146 100% 29%; /* Verde */
+    --secondary-foreground: 0 0% 98%; /* Blanco Hueso/Gris Muy Claro */
+
+    --muted: 210 40% 96.1%; /* Gris-Azul Claro */
+    --muted-foreground: 210 40% 45.1%; /* Gris-Azul Medio */
+
+    --accent: 47 100% 70%; /* Amarillo */
+    --accent-foreground: 218 80% 25%; /* Azul más oscuro para contraste sobre amarillo */
+
+    --destructive: 357 70% 49%; /* Rojo */
+    --destructive-foreground: 0 0% 98%; /* Blanco Hueso/Gris Muy Claro */
+
+    --border: 210 40% 90%; /* Borde Gris-Azul Claro */
+    --input: 210 40% 94%; /* Input Gris-Azul Más Claro */
+    --ring: 218 100% 40%; /* Azul ligeramente más claro para anillo */
+    
+    --chart-1: 218 100% 45%; /* Variante Azul */
+    --chart-2: 146 100% 35%; /* Variante Verde */
+    --chart-3: 357 70% 55%;  /* Variante Rojo */
+    --chart-4: 47 100% 65%;   /* Variante Amarillo */
+    --chart-5: 200 100% 50%; /* Variante Cian */
+
+    --radius: 0.5rem;
+
+    /* Colores específicos de la barra lateral, se pueden ajustar si es necesario */
+    --sidebar-background: 210 40% 98%; /* Azul-gris claro, similar al fondo claro */
+    --sidebar-foreground: 218 30% 26.1%;
+    --sidebar-primary: 218 100% 28%; /* Azul primario principal */
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 47 100% 70%; /* Amarillo de acento principal */
+    --sidebar-accent-foreground: 218 80% 25%;
+    --sidebar-border: 210 40% 90%;
+    --sidebar-ring: 218 100% 40%;
+  }
+ 
+  .dark {
+    --background: 218 30% 10%; /* Azul-Gris Oscuro */
+    --foreground: 210 40% 95%; /* Texto Gris-Azul Claro */
+
+    --card: 218 30% 15%;
+    --card-foreground: 210 40% 95%;
+
+    --popover: 218 30% 12%;
+    --popover-foreground: 210 40% 95%;
+
+    --primary: 218 100% 60%; /* Azul Más Claro */
+    --primary-foreground: 218 100% 10%; /* Azul Oscuro para contraste */
+
+    --secondary: 146 100% 60%; /* Verde Más Claro */
+    --secondary-foreground: 146 100% 10%; /* Verde Oscuro para contraste */
+
+    --muted: 218 30% 20%; /* Muted Más Oscuro */
+    --muted-foreground: 210 40% 60%; /* Muted Foreground Más Claro */
+
+    --accent: 47 100% 65%; /* Amarillo ligeramente más oscuro para modo oscuro */
+    --accent-foreground: 218 80% 15%; /* Azul Muy Oscuro */
+
+    --destructive: 357 70% 60%; /* Rojo Más Claro */
+    --destructive-foreground: 0 0% 98%; /* Blanco Hueso/Gris Muy Claro */
+
+    --border: 218 30% 25%; /* Borde Más Oscuro */
+    --input: 218 30% 22%; /* Input Más Oscuro */
+    --ring: 218 100% 70%; /* Anillo Azul Brillante */
+
+    --chart-1: 218 100% 65%;
+    --chart-2: 146 100% 55%;
+    --chart-3: 357 70% 65%;
+    --chart-4: 47 100% 70%;
+    --chart-5: 200 100% 60%;
+
+    /* Colores específicos de la barra lateral para modo oscuro */
+    --sidebar-background: 218 30% 12%; /* Azul-gris oscuro, similar al fondo oscuro */
+    --sidebar-foreground: 210 40% 95.9%;
+    --sidebar-primary: 218 100% 60%; /* Azul primario más claro */
+    --sidebar-primary-foreground: 218 100% 10%;
+    --sidebar-accent: 47 100% 65%; /* Amarillo de acento más claro */
+    --sidebar-accent-foreground: 218 80% 15%;
+    --sidebar-border: 218 30% 25%;
+    --sidebar-ring: 218 100% 70%;
+  }
+}
+ 
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+.day-event {
+  position: relative;
+  color: hsl(var(--primary)) !important;
+  font-weight: bold;
+}
+.day-event::after {
+  content: '';
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background-color: hsl(var(--primary));
+}
+.rdp-day_selected.day-event::after {
+  background-color: hsl(var(--primary-foreground));
+}
+.dark .day-event {
+  color: hsl(var(--accent)) !important;
+}
+.dark .day-event::after {
+  background-color: hsl(var(--accent));
+}
+.dark .rdp-day_selected.day-event::after {
+  background-color: hsl(var(--accent-foreground));
+}
